@@ -1,0 +1,10 @@
+*.pcap
+*.pcapng
+*.exe
+*.dll
+*.doc
+*.docm
+*.key
+.env
+extracted/
+__pycache__/

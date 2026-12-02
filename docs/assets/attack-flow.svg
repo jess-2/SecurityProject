@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940" role="img" aria-labelledby="title desc">
+  <title id="title">Emotet–TrickBot 전체 공격 흐름과 역할 분담</title>
+  <desc id="desc">A의 악성 문서 유입, B의 Emotet 및 TrickBot 다운로드 이후 C의 클라이언트 정보 유출과 D의 DC 횡적 이동으로 이어진다. DC 추가 유출은 C와 E가 검토하고 E가 제로 트러스트 정책을 통합한다. 시간과 프레임은 Netresec 선행 분석 기준이다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
+    <style>
+      text { font-family: 'Malgun Gothic','Noto Sans KR',sans-serif; fill: #17243b; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 18px; fill: #52637b; }
+      .label { font-size: 23px; font-weight: 700; }
+      .body { font-size: 19px; }
+      .meta { font-size: 17px; fill: #52637b; }
+      .tag { font-size: 17px; font-weight: 700; fill: white; }
+      .edge { fill: none; stroke: #64748b; stroke-width: 3; marker-end: url(#arrow); }
+      .box { fill: white; stroke: #d5dfed; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1440" height="940" fill="#f3f6fb"/>
+  <text x="48" y="57" class="heading">악성 문서에서 도메인 컨트롤러(DC) 침해까지</text>
+  <text x="48" y="90" class="sub">2018 UISGCON CTF · Netresec 선행 분석 기준 · 시간 UTC / 번호는 조사 시작 프레임</text>
+
+  <path d="M450 210H510" class="edge"/><path d="M930 210H990" class="edge"/>
+  <rect x="48" y="130" width="402" height="170" rx="16" class="box"/>
+  <rect x="68" y="149" width="72" height="29" rx="8" fill="#2563eb"/><text x="85" y="170" class="tag">A</text>
+  <text x="68" y="213" class="label">① 악성 Word 문서 유입</text>
+  <text x="68" y="249" class="body">cosmoservicios.cl → 피해 단말</text>
+  <text x="68" y="279" class="meta">18:55:32 · #825</text>
+
+  <rect x="510" y="130" width="420" height="170" rx="16" class="box"/>
+  <rect x="530" y="149" width="72" height="29" rx="8" fill="#7c3aed"/><text x="547" y="170" class="tag">B</text>
+  <text x="530" y="213" class="label">② Emotet 다운로드</text>
+  <text x="530" y="249" class="body">bsrcellular.com → 피해 단말</text>
+  <text x="530" y="279" class="meta">18:56:04 · #1099</text>
+
+  <rect x="990" y="130" width="402" height="170" rx="16" class="box"/>
+  <rect x="1010" y="149" width="72" height="29" rx="8" fill="#7c3aed"/><text x="1027" y="170" class="tag">B</text>
+  <text x="1010" y="213" class="label">③ TrickBot 다운로드</text>
+  <text x="1010" y="249" class="body">파일명: radiance.png</text>
+  <text x="1010" y="279" class="meta">19:00:41 · #5024</text>
+
+  <path d="M1191 300V330H249V367" class="edge"/>
+  <text x="550" y="357" class="meta">피해 단말에서 외부 유출과 내부 확산을 각각 조사</text>
+  <path d="M1191 330V367" class="edge"/>
+
+  <rect x="48" y="370" width="402" height="185" rx="16" class="box"/>
+  <rect x="68" y="389" width="72" height="29" rx="8" fill="#b45309"/><text x="85" y="410" class="tag">C</text>
+  <text x="68" y="453" class="label">④ 클라이언트 정보 유출</text>
+  <text x="68" y="489" class="body">단말 → 200.29.24.36:8082</text>
+  <text x="68" y="524" class="meta">19:01:34 · #9604</text>
+
+  <rect x="510" y="370" width="882" height="185" rx="16" class="box"/>
+  <rect x="530" y="389" width="72" height="29" rx="8" fill="#dc2626"/><text x="547" y="410" class="tag">D</text>
+  <text x="530" y="453" class="label">⑤ DC로 횡적 이동: ETERNALCHAMPION</text>
+  <text x="530" y="489" class="body">피해 클라이언트 → DC (10.1.75.4) · SMB 공격 정황 확인</text>
+  <text x="530" y="524" class="meta">19:01:36 · #9915 · 선행 분석상 CVE-2017-0146</text>
+
+  <path d="M951 555V597" class="edge"/>
+  <rect x="510" y="600" width="882" height="145" rx="16" class="box"/>
+  <rect x="530" y="619" width="105" height="29" rx="8" fill="#dc2626"/><text x="545" y="640" class="tag">D → E</text>
+  <text x="657" y="642" class="label">⑥ 파일 전송 → ⑦ 서비스 경유 감염</text>
+  <text x="530" y="681" class="body">DC 관리 공유 C$\WINDOWS\ 에 EXE 전송 → 비정상 서비스</text>
+  <text x="530" y="716" class="meta">19:01:51 · #10424 → #11078 · 전송과 실행 근거를 구분</text>
+
+  <path d="M510 672H453" class="edge"/>
+  <rect x="48" y="600" width="402" height="145" rx="16" class="box"/>
+  <rect x="68" y="619" width="100" height="29" rx="8" fill="#047857"/><text x="83" y="640" class="tag">C + E</text>
+  <text x="187" y="642" class="label">⑧ DC 추가 유출</text>
+  <text x="68" y="681" class="body">DC → 200.29.24.36:8082</text>
+  <text x="68" y="716" class="meta">19:07:03 · #14314</text>
+
+  <rect x="48" y="790" width="1344" height="101" rx="16" fill="#e3edf8"/>
+  <text x="72" y="829" class="label">E · A~D의 증거 통합 → 핵심 자원 보호와 제로 트러스트 정책 설계</text>
+  <text x="72" y="864" class="body">단말 상태 평가 · 외부 통신 제한 · DC 관리 접근의 최소 권한 · 세그멘테이션 · 지속 재평가</text>
+  <text x="48" y="924" class="meta">출처: Netresec (2019-01-23). 다운로드 ≠ 실행 입증 / 정책 제안 ≠ 실제 차단 효과 검증.</text>
+</svg>
