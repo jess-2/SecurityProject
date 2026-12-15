@@ -1,0 +1,38 @@
+﻿{
+  "pcap": "2018-10-01-UISGCON-CTF-pcap-2-of-2.pcap",
+  "smb_10430": {
+    "protocol": "SMB",
+    "tcp_stream": 83,
+    "fid": "0x4005",
+    "first_data_frame": 10430,
+    "last_data_frame": 10905,
+    "write_requests": 96,
+    "missing_in_observed_range": 0,
+    "bytes": 392704,
+    "sha256": "28c33a9676f04274b2868c1a2c092503a57d38833f0f8b964d55458623b82b6e",
+    "md5": "b065af93b5fd551526705b5968d0ca10"
+  },
+  "smb_10918": {
+    "protocol": "SMB",
+    "tcp_stream": 83,
+    "fid": "0x4006",
+    "first_data_frame": 10918,
+    "last_data_frame": 11056,
+    "write_requests": 29,
+    "missing_in_observed_range": 0,
+    "bytes": 115712,
+    "sha256": "cf99990bee6c378cbf56239b3cc88276eec348d82740f84e9d5c343751f82560",
+    "md5": "2f1ac455d1c6e2a3f3e0d1137b047696"
+  },
+  "http_radiance_first": {
+    "protocol": "HTTP",
+    "tcp_stream": 68,
+    "request_frame": 5024,
+    "response_frame": 5477,
+    "uri": "/radiance.png",
+    "starts_with_MZ": true,
+    "bytes": 392192,
+    "sha256": "0dc9d82d2f9d9ae27a1cb6d64ec7ab73bcee16d327027dba1273cbcc33849f9f",
+    "md5": "bc3191f7f94d4e9d52038a787d59f34d"
+  }
+}
